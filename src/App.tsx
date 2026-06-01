@@ -8,25 +8,26 @@
  *
  * Current: Placeholder untuk testing Tailwind setup
  */
+import { useState, useEffect } from 'react';
+import { Home } from './pages/Home';
 
 function App() {
-  return (
-    <div className="min-h-screen bg-gray-50 flex items-center justify-center">
-      <div className="text-center">
-        <h1 className="text-4xl font-bold text-gray-900 mb-4">
-          Company Profile Assignment
-        </h1>
-        <p className="text-lg text-gray-600 mb-6">
-          Start building your components!
-        </p>
-        <div className="space-y-2 text-sm text-gray-500">
-          <p>TailwindCSS configured</p>
-          <p>Folder structure ready</p>
-          <p>Check README.md for instructions</p>
-        </div>
-      </div>
-    </div>
-  );
+  const [theme, setTheme] = useState<'light' | 'dark'>('light');
+
+  useEffect(() => {
+    const root = window.document.documentElement;
+    if (theme === 'dark') {
+      root.classList.add('dark');
+    } else {
+      root.classList.remove('dark');
+    }
+  }, [theme]);
+
+  const toggleTheme = () => {
+    setTheme(theme === 'dark' ? 'light' : 'dark');
+  };
+
+  return <Home currentTheme={theme} onToggleTheme={toggleTheme} />;
 }
 
 export default App;

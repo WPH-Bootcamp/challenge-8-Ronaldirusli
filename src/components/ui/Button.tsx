@@ -19,11 +19,12 @@ type ButtonSize = 'sm' | 'md' | 'lg';
 
 // Props interface dengan TypeScript
 interface ButtonProps {
-  variant?: ButtonVariant;
-  size?: ButtonSize;
-  children: React.ReactNode;
+  label?: string;
   onClick?: () => void;
   className?: string;
+  variant?: ButtonVariant;
+  size?: ButtonSize;
+  children?: React.ReactNode;
   disabled?: boolean;
   type?: 'button' | 'submit' | 'reset';
 }
@@ -40,6 +41,7 @@ interface ButtonProps {
  * @param type - Button type attribute
  */
 const Button: React.FC<ButtonProps> = ({
+  label = '',
   variant = 'primary',
   size = 'md',
   children,
@@ -49,13 +51,16 @@ const Button: React.FC<ButtonProps> = ({
   type = 'button',
 }) => {
   // Base styles yang selalu applied
-  const baseStyles = 'font-medium rounded-lg transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2';
+  const baseStyles =
+    'font-medium rounded-lg transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2';
 
   // Variant styles - SESUAIKAN dengan design Figma!
   const variantStyles = {
-    primary: 'bg-blue-600 text-white hover:bg-blue-700 focus:ring-blue-500',
-    secondary: 'bg-gray-600 text-white hover:bg-gray-700 focus:ring-gray-500',
-    outline: 'border-2 border-blue-600 text-blue-600 hover:bg-blue-50 focus:ring-blue-500',
+    primary: 'bg-gray-800 text-white hover:bg-gray-800 focus:ring-blue-500',
+    secondary:
+      'bg-transparent text-gray-300 hover:bg-gray-700 focus:ring-gray-500',
+    outline:
+      'border-2 border-blue-600 text-blue-600 hover:bg-blue-50 focus:ring-blue-500',
   };
 
   // Size styles
@@ -69,7 +74,7 @@ const Button: React.FC<ButtonProps> = ({
   const disabledStyles = 'opacity-50 cursor-not-allowed';
 
   // Combine all styles
-  const buttonClasses = `
+  const buttonStyle = `
     ${baseStyles}
     ${variantStyles[variant]}
     ${sizeStyles[size]}
@@ -82,9 +87,12 @@ const Button: React.FC<ButtonProps> = ({
       type={type}
       onClick={onClick}
       disabled={disabled}
-      className={buttonClasses}
+      className={
+        'bg-orange-600 text-white px-6 py-2.5 rounded-full font-semibold text-sm transition-all duration-200 hover:bg-orange-700 active:scale-95 cursor-pointer shadow-orange-500 ' +
+        buttonStyle
+      }
     >
-      {children}
+      {label || children}
     </button>
   );
 };

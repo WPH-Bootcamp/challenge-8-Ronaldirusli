@@ -126,3 +126,54 @@ export type ButtonVariant = 'primary' | 'secondary' | 'outline';
  * 5. Consider creating separate files jika types terlalu banyak
  *    Example: types/components.ts, types/data.ts, etc.
  */
+export interface NavItem {
+  label: string;
+  href: string;
+}
+export interface BranchItem {
+  name: string;
+  icon: string;
+}
+export interface ResultData {
+  number: string;
+  label: string;
+}
+export interface ProcessStep {
+  title: string;
+  description: string;
+  number: number;
+}
+export interface ServiceCardItem {
+  icon: string;
+  title: string;
+  description: string;
+}
+export interface IndustryItem {
+  id: string;
+  name: string;
+  title: string;
+  imageURL: string;
+}
+export interface ProjectItem {
+  title: string;
+  tag: string;
+  imageURL: string;
+}
+export interface Testimonial {
+  name: string;
+  quote: string;
+  rating: number;
+  role: string;
+  avatarURL: string;
+}
+export interface FaqItem {
+  question: string;
+  answer: string;
+}
+
+export interface TeamMember {
+  name: string;
+  position: string;
+  image: string;
+  rating: number;
+}
