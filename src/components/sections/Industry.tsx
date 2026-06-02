@@ -38,7 +38,7 @@ export const Industry: React.FC = () => {
 
         <div className='lg:col-span-9 space-y-6'>
           <div className='space-y-4'>
-            <p className='text-xs text-gray-350 text-base leading-relaxed max-w-2xl min-h-20 transition-all duration-300'>
+            <p className='text-gray-350 text-base leading-relaxed max-w-2xl min-h-20 transition-all duration-300'>
               {currentIndustry.title}
             </p>
 
