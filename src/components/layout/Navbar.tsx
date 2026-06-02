@@ -15,6 +15,8 @@ export const Navbar: React.FC<NavbarProps> = ({
   onToggleTheme,
 }) => {
   const [isOpen, setIsOpen] = useState(false);
+  const isDarkMode = currentTheme === 'dark';
+
   return (
     <nav className='bg-white dark:bg-black dark:border-gray-900 dark:text-gray-300 backdrop-blur-md font-quicksand border-b border-gray-200 fixed w-full top-0 left-0 z-50 transition-all duration-300'>
       <div className='max-w-6xl mx-auto px-4 sm:px-6 lg:px-8'>
@@ -38,10 +40,30 @@ export const Navbar: React.FC<NavbarProps> = ({
               </a>
             ))}
           </div>
-          <div className='hidden lg:block'>
+          <div className='hidden lg:flex items-center gap-4'>
+            <button
+              type='button'
+              onClick={onToggleTheme}
+              className='p-2 rounded-full border border-gray-700 text-gray-400 hover:text-white hover:bg-gray-900 transition-colors text-xs cursor-pointer'
+              aria-label={
+                isDarkMode ? 'Switch to light mode' : 'Switch to dark mode'
+              }
+            >
+              {isDarkMode ? 'Light' : 'Dark'}
+            </button>
             <Button label="Let's Talk" />
           </div>
-          <div className='flex lg:hidden'>
+          <div className='flex lg:hidden items-center gap-2'>
+            <button
+              type='button'
+              onClick={onToggleTheme}
+              className='p-2 rounded-lg text-gray-400 hover:text-white hover:bg-gray-700 transition-colors duration-200 text-xs cursor-pointer'
+              aria-label={
+                isDarkMode ? 'Switch to light mode' : 'Switch to dark mode'
+              }
+            >
+              {isDarkMode ? 'Light' : 'Dark'}
+            </button>
             <button
               onClick={() => setIsOpen(!isOpen)}
               className='text-gray-400 hover:text-white focus:outline-none p-2 rounded-lg hover:bg-gray-700 transition-colors duration-200'
@@ -86,13 +108,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               {item.label}
             </a>
           ))}
-          <div className='pt-4 px-2 hidden lg:flex item-center gap-4'>
-            <button
-              onClick={() => setIsDarkMode(!isDarkMode)}
-              className='p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-900 transition-colors text-sm cursor-pointer'
-            >
-              {isDarkMode ? 'Switch to Light' : 'Switch to Dark'}
-            </button>
+          <div className='pt-4 px-2'>
             <Button label="Let's Talk" className='w-full' />
           </div>
         </div>
