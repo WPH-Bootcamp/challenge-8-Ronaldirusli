@@ -5,7 +5,14 @@ import logoln from '../../assets/Socialmedia2.png';
 import logotiktok from '../../assets/Socialmedia3.png';
 
 export const Footer: React.FC = () => {
-  const [FormData, setFormData] = useState({
+  type FormState = {
+    name: string;
+    email: string;
+    message: string;
+    services: string[];
+  };
+
+  const [FormData, setFormData] = useState<FormState>({
     name: '',
     email: '',
     message: '',
