@@ -16,6 +16,15 @@ interface HomeProps {
   onToggleTheme: () => void;
 }
 export const Home: React.FC<HomeProps> = ({ currentTheme, onToggleTheme }) => {
+  React.useEffect(() => {
+    const root = window.document.documentElement;
+    if (currentTheme === 'dark') {
+      root.classList.add('dark');
+    } else {
+      root.classList.remove('dark');
+    }
+  }, [currentTheme]);
+
   return (
     <div className='min-h-screen bg-white  text-gray-950 dark:bg-black dark:text-gray-200 antialiased scroll-smooth'>
       <Navbar

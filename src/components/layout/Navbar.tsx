@@ -25,7 +25,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             <div className='w-5 h-5 bg-orange-500 rounded-sm transform rotate-12 flex items-center justify-center shadow-lg shadow-orange-500'>
               <div className='w-1.5 h-1.5 bg-black rounded-sm' />
             </div>
-            <span className='text-white font-bold text-lg md:text-xl'>
+            <span className='text-gray-950 dark:text-white font-bold text-lg md:text-xl'>
               Your <span className='text-gray-400 font-medium'>Logo</span>
             </span>
           </div>
@@ -51,14 +51,14 @@ export const Navbar: React.FC<NavbarProps> = ({
             >
               {isDarkMode ? 'Light' : 'Dark'}
             </button>
-            <Button label="Let's Talk" />
+            <Button label="Let's Talk" className='rounded-full' />
           </div>
           <div className='flex lg:hidden items-center gap-2'>
             <button
               type='button'
               onClick={onToggleTheme}
-              className='p-2 rounded-lg text-gray-400 hover:text-white hover:bg-gray-700 transition-colors duration-200 text-xs cursor-pointer'
-              aria-label={
+              className='p-3 rounded-xl text-gray-400 hover:text-white hover:bg-gray-700 transition-colors duration-200 text-xs cursor-pointer'
+              quicksand-label={
                 isDarkMode ? 'Switch to light mode' : 'Switch to dark mode'
               }
             >
@@ -66,7 +66,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             </button>
             <button
               onClick={() => setIsOpen(!isOpen)}
-              className='text-gray-400 hover:text-white focus:outline-none p-2 rounded-lg hover:bg-gray-700 transition-colors duration-200'
+              className='text-gray-400 hover:text-white focus:outline-none p-2 rounded-full hover:bg-gray-700 transition-colors duration-200'
             >
               <svg
                 className='h-6 w-6'
@@ -109,7 +109,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             </a>
           ))}
           <div className='pt-4 px-2'>
-            <Button label="Let's Talk" className='w-full' />
+            <Button label="Let's Talk" className='w-full rounded-full' />
           </div>
         </div>
       </div>

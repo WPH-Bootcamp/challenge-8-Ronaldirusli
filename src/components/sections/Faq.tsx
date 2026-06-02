@@ -11,7 +11,7 @@ export const Faq: React.FC = () => {
   return (
     <section
       id='faq'
-      className='py-20 bg-black text-white px-4 sm:px-6 lg:px-8'
+      className='py-20 bg-white dark:bg-black dark:text-white text-gray-950 px-4 sm:px-6 lg:px-8'
     >
       <div className='max-w-7xl mx-auto text-center space-y-2 mb-12'>
         <div className='grid grid-cols-1 lg:grid-cols-12 gap-12 items-start'>
@@ -31,7 +31,7 @@ export const Faq: React.FC = () => {
                   <div key={index} className='py-5 transition-all duration-300'>
                     <button
                       onClick={() => toggleFaq(index)}
-                      className='w-full flex justify-between items-center text-left font-semibold text-lg text-white hover:text-gray-300 cursos-pointer focus:outline-none'
+                      className='w-full flex justify-between items-center text-left font-semibold text-lg text-gray-950 dark:text-white hover:text-gray-300 cursos-pointer focus:outline-none'
                     >
                       <span className='pr-4'>{item.question}</span>
                       <span className='text-2xl font-light text-gray-400 select-none'>
