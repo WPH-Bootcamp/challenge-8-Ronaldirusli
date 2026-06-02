@@ -26,6 +26,7 @@ export default {
       // TYPOGRAPHY
       // ==========================================
       fontFamily: {
+        sans: ['Quicksand'],
         // TODO: Add custom fonts dari Figma
         // Example:
         // sans: ['Inter', 'sans-serif'],

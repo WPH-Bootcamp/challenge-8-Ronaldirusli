@@ -26,7 +26,7 @@ function App() {
   const toggleTheme = () => {
     setTheme(theme === 'dark' ? 'light' : 'dark');
   };
-
+  //return <h1>Testing</h1>;
   return <Home currentTheme={theme} onToggleTheme={toggleTheme} />;
 }
 

@@ -1,10 +1,10 @@
 import React, { useState } from 'react';
-import { IndustryItem } from '../../data/mockData';
+import { IndustryItems } from '../../data/mockData';
 
 export const Industry: React.FC = () => {
   const [activeTab, setActiveTab] = useState<string>('Fintech');
   const currentIndustry =
-    industryItems.find((item) => item.id === activeTab) || industryItems[0];
+    IndustryItems.find((i) => i.id === activeTab) || IndustryItems[0];
 
   return (
     <section className='py-20 bg-black px-4 sm:px-6 lg:px-8 border-t border-gray-950'>
@@ -17,33 +17,38 @@ export const Industry: React.FC = () => {
           more securely.
         </p>
       </div>
-      <div className='max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-center'>
-        <div className='lg:col-span-4 flex flex-row lg:flex-col overflow-x-auto lg:overflow-x-visible border-b lg:border-b-0 border-gray-900 pb-2 lg:pb-0 gap-2'>
-          {industryItems.map((item) => (
-            <button
-              key={item.id}
-              onClick={() => setActiveTab(item.id)}
-              className={`whitespace-nowrap text-left px-4 py-3 text-xs font-semibold tracking-wider transition-all border-b-2 lg:border-l-2 cursor-pointer ${activeTab === item.id ? 'border-orange-600 text-white' : 'border-transparent text-gray-500 hover:text-gray-300'}`}
-            >
-              {item.title}
-            </button>
-          ))}
+      <div className='max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-start'>
+        <div className='lg:col-span-3 flex flex-col space-y-4 border-l border-gray-800 pl-0 lg:pl-2'>
+          {IndustryItems.map((item) => {
+            const isActive = item.id === activeTab;
+            return (
+              <button
+                key={item.id}
+                onClick={() => setActiveTab(item.id)}
+                className={`relative pl-4 text-left font-semibold text-lg transition-all duration-300 cursor-pointer outline-none focus:outline-none ${isActive ? 'text-white font-bold' : 'text-gray-500 hover:text-gray-300'}`}
+              >
+                {isActive && (
+                  <div className='absolute left-0 top-1/2 -translate-y-1/2 w-2 h-6 bg-orange-600 rounded-full' />
+                )}
+                {item.name}
+              </button>
+            );
+          })}
         </div>
-        <div className='lg:col-span-8 grid grid-cols-1 md:grid-cols-2 gap-6 bg-black border border-gray-900 rounded-2xl p-6 items-center'>
+
+        <div className='lg:col-span-9 space-y-6'>
           <div className='space-y-4'>
-            <h3 className='text-base font-bold text-white'>
+            <p className='text-xs text-gray-300 text-base leading-relaxed max-w-2xl min-h-20 transition-all duration-300'>
               {currentIndustry.title}
-            </h3>
-            <p className='text-xs text-gray-400 leading-relaxed'>
-              {currentIndustry.description}
             </p>
-          </div>
-          <div className='h-44 rounded-xl overflex-hidden bg-gray-900 border border-gray-800'>
-            <img
-              src={currentIndustry.imageURL}
-              alt={currentIndustry.title}
-              className='w-full h-full object-cover'
-            />
+
+            <div className='w-full rounded-3xl overflow-hidden bg-gray-900 border border-gray-800 aspect-21/9'>
+              <img
+                src={currentIndustry.imageURL}
+                alt={currentIndustry.name}
+                className='w-full h-full object-cover object-center transition-all duration-500 transform hover:scale-105'
+              />
+            </div>
           </div>
         </div>
       </div>

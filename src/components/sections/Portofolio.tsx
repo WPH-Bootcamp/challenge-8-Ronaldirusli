@@ -8,10 +8,10 @@ export const Portofolio: React.FC = () => {
       className='py-20 bg-black px-4 sm:px-6 lg:px-8 border-t border-gray-950'
     >
       <div className='max-w-7xl mx-auto items-center space-y-2 mb-16'>
-        <h2 className='text-xl sm:text-2xl font-bold text-white'>
+        <h2 className='text-xl sm:text-2xl font-bold text-white text-center '>
           From Vision to Launch! Projects We’re Proud Of
         </h2>
-        <p className='text-xs text-gray-500'>
+        <p className='text-xs text-gray-500 text-center'>
           Take a closer look at our recent work powering startups, enterprises,
           and everything in between.
         </p>
@@ -20,9 +20,9 @@ export const Portofolio: React.FC = () => {
         {projectItems.map((project, index) => (
           <div
             key={index}
-            className='group flex flex-col space-y-4 bg-gray-900 relative'
+            className='group flex flex-col space-y-4 bg-black relative'
           >
-            <div className='w-full aspect-4/3 rounded-2xl overflow-hidden bg-gray-900 border border-gray-900 group-hover:border-gray-800 transition-all duration-300 shadow-xl'>
+            <div className='w-full aspect-4/3 rounded-2xl overflow-hidden bg-gray-950 border border-gray-900 group-hover:border-gray-950 transition-all duration-300 shadow-xl'>
               <img
                 src={project.imageURL}
                 alt={project.title}

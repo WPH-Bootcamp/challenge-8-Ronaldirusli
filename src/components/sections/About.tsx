@@ -5,9 +5,9 @@ export const About: React.FC = () => {
   return (
     <section
       id='about'
-      className='py-20 bg-black text-gray-200 px-4 sm:px-6 lg:px-8 dark:bg-white dark:text-gray-900'
+      className='py-20 bg-black text-gray-200 font-quicksandpx-4 sm:px-6 lg:px-8 light:bg-white dark:text-gray-900'
     >
-      <div className='max-w-7xl mx-auto text-center space-y-3 mb-16'>
+      <div className='max-w-7xl mx-auto bg-black text-center space-y-3 mb-16'>
         <h2 className='text-xl sm:text-3xl font-bold text-white tracking-tight'>
           End-to End IT Solutions That Drive Results
         </h2>
@@ -20,9 +20,9 @@ export const About: React.FC = () => {
         {resultData.map((item) => (
           <div
             key={item.number}
-            className='aspect-square rounded-full bg-black border border-gray-600 flex flex-col items-center justify-center text-center p-4 hover:bg-orange-500'
+            className='aspect-square rounded-full bg-gray-800 border border-gray-600 flex flex-col items-center justify-center text-center p-4 hover:bg-orange-500'
           >
-            <div className='text-2xl sm:text-3xl lg:text-4xl font-bold text-white'>
+            <div className='text-2xl sm:text-3xl lg:text-4xl font-bold text-orange-600'>
               {item.number}
             </div>
             <div className='text-[10px] sm:text-xs lg:text-sm text-gray-400 mt-1 max-w-27.5 font-medium leading-tight'>

@@ -1,15 +1,22 @@
 import React, { useState } from 'react';
-import { NavigationItem } from '../../data/mockData';
-import { Services } from '../sections/Services';
+import logofb from '../../assets/Socialmedia.png';
+import logoig from '../../assets/Socialmedia1.png';
+import logoln from '../../assets/Socialmedia2.png';
+import logotiktok from '../../assets/Socialmedia3.png';
 
 export const Footer: React.FC = () => {
   const [FormData, setFormData] = useState({
     name: '',
     email: '',
     message: '',
-    services: [] as string[],
+    services: [],
   });
-
+  const sosmedia = [
+    { icon: logofb, href: 'https://www.facebook.com' },
+    { icon: logoig, href: 'https://www.instagram.com' },
+    { icon: logoln, href: 'https://www.linkedin.com' },
+    { icon: logotiktok, href: 'https://www.tiktok.com' },
+  ];
   const handleCheckbox = (service: string) => {
     if (FormData.services.includes(service)) {
       setFormData({
@@ -23,13 +30,21 @@ export const Footer: React.FC = () => {
       });
     }
   };
+  const availableServices = [
+    'Web Development',
+    'Mobile Apps Development',
+    'UI/UX Design',
+    'Cloud Solutions',
+    'Software Development',
+    'Others',
+  ];
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     console.log('Form Submitted:', FormData);
     alert('Thankyou for reaching out! We will contact you soon.');
   };
   return (
-    <footer className='bg-black border-t border-gray-900 pt-20 pb-12 px-4 sm:px-6 lg:px-8'>
+    <footer className='bg-black font-quicksand border-t border-gray-900 pt-20 pb-12 px-4 sm:px-6 lg:px-8'>
       <div
         id='contact'
         className='max-w-3xl mx-auto text-center space-y-6 mb-12'
@@ -93,28 +108,30 @@ export const Footer: React.FC = () => {
             Services
           </label>
           <div className='grid grid-cols-1 sm:grid-cols-2 gap-3'>
-            {availableServices.map((service, index) => (
-              <label
-                key={index}
-                className='flex items-center space-x-3 bg-gray-900 border border-gray-800 rounded-xl p-3 cursor-pointer hover:bg-gray-800 transition-colors select-none'
-              >
+            {availableServices.map((item: string, index: number) => (
+              <div key={index}>
+                <label
+                  key={index}
+                  className='flex items-center space-x-3 bg-gray-900 border border-gray-800 rounded-xl p-3 cursor-pointer hover:bg-gray-800 transition-colors select-none'
+                >
+                  <span className='text-xs text-gray-400 font-medium'>
+                    {item}
+                  </span>
+                </label>
                 <input
                   type='checkbox'
-                  checked={FormData.services.includes(service)}
-                  onChange={() => handleCheckbox(service)}
-                  className='form-checkbox h-3.5 w-3.5 accent-orange-600 border-gray-800 bg-black rounded focus:ring-0'
+                  checked={FormData.services.includes(item)}
+                  onChange={() => handleCheckbox(item)}
+                  className='form-checkbox h-4 w-4 accent-orange-600 border-gray-800 bg-black rounded focus:ring-0'
                 />
-                <span className='text-xs text-gray-400 font-medium'>
-                  {service}
-                </span>
-              </label>
+              </div>
             ))}
           </div>
         </div>
         <div className='pt-4'>
           <button
             type='submit'
-            className='w-full bg-orange-600 text-white py-3.5 rounded-full font-bold text-xs tracking-wider uppercase shadow-lg shadow-orange-600 hover:bg-orange-700 transition-all cursor-pointer'
+            className='w-full bg-orange-600 text-white py-3.5 rounded-full font-bold text-xs tracking-wider uppercase hover:bg-orange-700 transition-all cursor-pointer'
           >
             Send Message
           </button>
@@ -138,41 +155,31 @@ export const Footer: React.FC = () => {
         <div className='w-full h-px bg-gray-900'></div>
         <div className='flex flex-col md:flex-row justify-between items-center gap-6'>
           <div className='flex flex-wrap justify-center gap-6 sm:gap-8'>
-            {navigationItems.map((item) => (
-              <a
-                key={item.id}
-                href={item.href}
-                className='text-xs font-semibold text-gray-400 hover:text-white uppercase transition-colors'
-              >
-                {item.label}
-              </a>
-            ))}
+            {['About', 'Service', 'Projects', 'Testimonials', 'FAQ'].map(
+              (item) => (
+                <a
+                  // key={item.id}
+                  // href={item.href}
+                  className='text-xs font-semibold text-gray-400 hover:text-white uppercase transition-colors'
+                >
+                  {item}
+                </a>
+              )
+            )}
           </div>
           <div className='flex items-center gap-3'>
-            {[
-              {
-                icon: '../assets/Social Media.png',
-                href: 'https://www.facebook.com',
-              },
-              {
-                icon: '../assets/Social Media(1).png',
-                href: 'https://www.instagram.com',
-              },
-              {
-                icon: '../assets/Social Media(2).png',
-                href: 'https://www.linkedin.com',
-              },
-              {
-                icon: '../assets/Social Media(3).png',
-                href: 'https://www.tiktok.com',
-              },
-            ].map((social, i) => (
+            {sosmedia.map((social, i) => (
               <a
                 key={i}
                 href={social.href}
-                className='w-7 h-7 rounded-full bg-black border border-gray-900 flex items-center justify-center text-xs text-gray-400 hover:text-white hover:border-gray-800 transition-all'
+                target='_blank'
+                className='w-8 h-8 rounded-full bg-black border border-gray-900 flex items-center justify-center hover:border-gray-800 transition-colors'
               >
-                {social.icon}
+                <img
+                  src={social.icon}
+                  alt='social media'
+                  className='w-4 h-4 object-contain'
+                />
               </a>
             ))}
           </div>

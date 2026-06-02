@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { NavItem } from '../../types';
+import type { NavItem } from '../../types';
 import Button from '../ui/Button';
 
 interface NavbarProps {
@@ -16,7 +16,7 @@ export const Navbar: React.FC<NavbarProps> = ({
 }) => {
   const [isOpen, setIsOpen] = useState(false);
   return (
-    <nav className='bg-white dark:bg-gray-900 dark:border-gray-900 dark:text-gray-300 backdrop-blur-md border-b border-gray-200 fixed w-full top-0 left-0 z-50 transition-all duration-300'>
+    <nav className='bg-white dark:bg-black dark:border-gray-900 dark:text-gray-300 backdrop-blur-md font-quicksand border-b border-gray-200 fixed w-full top-0 left-0 z-50 transition-all duration-300'>
       <div className='max-w-6xl mx-auto px-4 sm:px-6 lg:px-8'>
         <div className='flex justify-between h-20 items-center'>
           <div className='flex items-center gap-2 cursor-pointer'>
@@ -88,10 +88,10 @@ export const Navbar: React.FC<NavbarProps> = ({
           ))}
           <div className='pt-4 px-2 hidden lg:flex item-center gap-4'>
             <button
-              onClick={onToggleTheme}
+              onClick={() => setIsDarkMode(!isDarkMode)}
               className='p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-900 transition-colors text-sm cursor-pointer'
             >
-              {currentTheme === 'light' ? 'Switch to Dark' : 'Switch to Light'}
+              {isDarkMode ? 'Switch to Light' : 'Switch to Dark'}
             </button>
             <Button label="Let's Talk" className='w-full' />
           </div>

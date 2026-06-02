@@ -6,7 +6,7 @@ export const Hero: React.FC = () => {
   return (
     <section
       id='home'
-      className='pt-28 pb-20 md:pb-32 bg-black overflow-hidden relative px-4 sm:px-6 lg:px-8 min-w[320px]'
+      className='pt-28 pb-20 md:pb-32 font-quicksand bg-black overflow-hidden relative px-4 sm:px-6 lg:px-8 min-w[320px]'
     >
       <div className='max-w-7xl mx-auto lg:grid lg:grid-cols-12 gap-8 items-center py-12 md:py-20 z-10'>
         <div className='lg:col-span-6 space-y-6 text-center lg:text-left'>
@@ -30,14 +30,13 @@ export const Hero: React.FC = () => {
         <p className='text-center text-xs font-semibold tracking-wider text-gray-500 uppercase mb-6'>
           Trusted by Global Innovators & Leading Brands{' '}
         </p>
-        <div className='flex flex-wrap justify-center gap-6 md:gap-12 opacity-40 grayscale hover:grayscale-0 transition-all duration-300'>
+        <div className='flex flex-wrap overflow-x-hidden relative justify-center gap-6 md:gap-12 opacity-40 grayscale hover:grayscale-0 transition-all duration-300'>
           {branchItem.map((item) => (
             <div
               key={item.name}
               className='flex items-center gap-1.5 text-white font-medium text-sm md:text-base'
             >
-              <span>{item.icon}</span>
-              <span>{item.name}</span>
+              <img src={item.icon} alt={item.name} />
             </div>
           ))}
         </div>

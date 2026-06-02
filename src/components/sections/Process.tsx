@@ -29,9 +29,7 @@ export const Process: React.FC = () => {
                   {step.number}
                 </div>
                 <div className='w-full sm:w-[45%] ml-10 sm:ml-0 bg-black border border-gray-900 rounded-xl p-5 hover:border-gray-800 transition-all'>
-                  <h3 className='text-sm font-bold text-white font-mono'>
-                    <img src='/src/assets/panah atas.jpg' alt='Panah Atas' />
-                  </h3>
+                  <h3 className='text-sm font-bold text-white'>{step.title}</h3>
                   <p className='text-xs text-gray-400 mt-2 leading-relaxed'>
                     {step.description}
                   </p>
